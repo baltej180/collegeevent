@@ -1,0 +1,155 @@
+/* CRUD Operation Specific Styles */
+
+/* Create Operation Styles */
+.form-section {
+    position: relative;
+}
+
+.form-section::before {
+    content: 'CREATE';
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--success-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.form-section.editing::before {
+    content: 'UPDATE';
+    background: var(--accent-color);
+}
+
+/* Read Operation Styles */
+.event-card {
+    position: relative;
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.event-id {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+}
+
+/* Update & Delete Operation Styles */
+.crud-label {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    font-size: 0.625rem;
+    padding: 0.125rem 0.375rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+.btn-edit .crud-label {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-delete .crud-label {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* Operation Feedback */
+.operation-feedback {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--card-bg);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+}
+
+.operation-feedback.success {
+    border-left: 4px solid var(--success-color);
+}
+
+.operation-feedback.error {
+    border-left: 4px solid var(--danger-color);
+}
+
+.operation-type {
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-primary);
+}
+
+/* Event Action Buttons */
+.event-actions {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.event-actions .btn {
+    position: relative;
+    padding-right: 2.5rem;
+}
+
+.event-actions .btn::after {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.125rem;
+}
+
+.btn-edit::after {
+    content: '✏️';
+}
+
+.btn-delete::after {
+    content: '🗑️';
+}
+
+/* Loading State with Operation Type */
+.loading::before {
+    content: attr(data-operation);
+    display: block;
+    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Hide elements */
+.hidden {
+    display: none !important;
+}
